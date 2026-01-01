@@ -1,0 +1,4 @@
+notes/
+bench/cache/
+node_modules/
+__pycache__/

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upwind: will it rain here in the next hour?</title>
+<meta name="description" content="Rain in the next hour for the spot you pick, worked out in your browser from the last two hours of public weather radar.">
+<meta property="og:title" content="Upwind">
+<meta property="og:description" content="Will it rain here in the next hour? Worked out in your browser from public weather radar.">
+<meta property="og:image" content="pics/card.png">
+<meta name="theme-color" content="#16252d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="look.css">
+</head>
+<body>
+<main class="map" id="mapBox">
+<canvas id="map" width="512" height="512" role="img" aria-label="Rain map around the chosen spot"></canvas>
+<p class="empty" id="empty">Pick a spot to see the rain around it.</p>
+<p class="stamp" id="stamp" hidden></p>
+</main>
+<section class="sheet" aria-live="polite">
+<h1>Upwind</h1>
+<p class="answer" id="answer">Will it rain here in the next hour?</p>
+<p class="detail" id="detail">Uses the last two hours of weather radar to push the rain forward. Your exact spot stays in this page; only radar and map pictures of the area around it are downloaded.</p>
+<div class="strip" id="strip" hidden>
+<div class="cells" id="cells"></div>
+<div class="ticks"><span>now</span><span>+15</span><span>+30</span><span>+45</span><span>+60 min</span></div>
+<p class="caption">Chance of rain at this spot, every 5 minutes</p>
+</div>
+<div class="time" id="time" hidden>
+<button type="button" id="play" class="quiet">Play</button>
+<input type="range" id="when" min="0" max="0" value="0" aria-label="Map time">
+<output id="whenLabel"></output>
+</div>
+<div class="key" id="key" hidden>
+<span class="swatch s1"></span><span class="swatch s2"></span><span class="swatch s3"></span><span class="swatch s4"></span><span class="swatch s5"></span><span class="swatch s6"></span>
+<span class="keytext">light rain to downpour</span>
+</div>
+<p class="hint" id="unknownNote" hidden>Striped: no radar there, or rain that would come from beyond the map.</p>
+<div class="actions">
+<button type="button" id="locate">Use my location</button>
+<button type="button" id="findRain" class="quiet">Somewhere it's raining</button>
+</div>
+<p class="hint">Or tap the map to move the spot.</p>
+<p class="credit">Radar: <a href="https://www.rainviewer.com/api.html">RainViewer</a>. Map: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+</section>
+<script src="js/radar.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/advect.js"></script>
+<script src="js/outlook.js"></script>
+<script src="js/page.js"></script>
+</body>
+</html>
