@@ -2,7 +2,7 @@
 
 Upwind tells you if rain is coming to where you are in the next hour, about when, and how much.
 
-Open `index.html` in a browser and press Use my location, or tap anywhere on the map. Nothing is sent anywhere except requests for the radar and map pictures.
+Open `index.html` in a browser and press Use my location, or tap anywhere on the map. 
 
 <img src="pics/drift.png" alt="" width="480">
 
